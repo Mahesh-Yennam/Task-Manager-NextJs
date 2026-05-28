@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager Frontend
 
-## Getting Started
+Frontend application for the Task Manager built using Next.js and Tailwind CSS.
 
-First, run the development server:
+---
+
+## Tech Stack
+
+* Next.js
+* React
+* TypeScript
+* Tailwind CSS
+* Axios
+
+---
+
+## Features
+
+* View Tasks
+* Create Tasks
+* Toggle Task Completion
+* Delete Tasks
+* API Integration with NestJS Backend
+
+---
+
+## Project Setup
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## Run the Frontend Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Frontend runs on:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```txt
+http://localhost:3001
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Backend Connection
 
-To learn more about Next.js, take a look at the following resources:
+The frontend communicates with the backend API running on:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```txt
+http://localhost:3000
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+API configuration:
 
-## Deploy on Vercel
+```ts
+import axios from 'axios';
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+export const api = axios.create({
+  baseURL: 'http://localhost:3000',
+});
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Folder Structure
+
+```txt
+app/
+│
+├── page.tsx
+│
+lib/
+│
+└── api.ts
+```
+
+---
+
+## Available Features
+
+### Create Task
+
+Add new tasks from the input field.
+
+### Fetch Tasks
+
+Automatically loads tasks from backend API.
+
+### Update Task
+
+Toggle task completion using checkbox.
+
+### Delete Task
+
+Remove tasks from the list.
+
+---
+
+## Future Improvements
+
+* Loading States
+* Toast Notifications
+* Authentication
+* React Query
+* Zustand State Management
+* Responsive UI Enhancements
+
+---
+
+## Author
+
+Mahesh
